@@ -159,6 +159,31 @@ def test_five_step_scale_opacity_and_legacy_size_migration(tmp_path, monkeypatch
     assert loaded["office_opacity"] == 0.55
 
 
+def test_claude_watcher_enriches_desktop_title_and_resume(tmp_path):
+    from hub.watchers.claude_watcher import ClaudeWatcher
+
+    state = HubState(detector=dict)
+    emit(state, "c-100", "working", "claude", cwd="C:/workspace/alpha", hwnd=12)
+    meta_dir = tmp_path / "desktop"
+    meta_dir.mkdir()
+    (meta_dir / "local_abc.json").write_text(
+        json.dumps({"sessionId": "local_abc", "cliSessionId": "c-100", "title": "실시간 디자인 캔버스"}),
+        encoding="utf-8",
+    )
+    watcher = ClaudeWatcher(state, desktop_dirs=(meta_dir,), projects_dir=tmp_path / "projects")
+    assert watcher.poll() == 1
+    assert state.get_session("c-100")["title"] == "실시간 디자인 캔버스"
+
+    resumed = []
+    focus = FocusManager(state, resolve=lambda row: row["hwnd"], activate=lambda hwnd: True,
+                         resume_claude=lambda sid, cwd: resumed.append((sid, cwd)) or True)
+    emit(state, "c-100", "done", "claude", cwd="C:/workspace/alpha", hwnd=12)
+    res = focus.resume_session("c-100")
+    assert res["focused"] is True
+    assert resumed == [("c-100", "C:/workspace/alpha")]
+    assert state.get_session("c-100")["unread"] is False
+
+
 def test_antigravity_swarm_and_transcript_fallback(tmp_path):
     from time import time
 

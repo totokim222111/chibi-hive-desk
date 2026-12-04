@@ -175,6 +175,7 @@ def main():
     from hub.server import PublishedHub
     from hub.state import HubState
     from hub.watchers.antigravity_watcher import AntigravityWatcher
+    from hub.watchers.claude_watcher import ClaudeWatcher
     from hub.watchers.codex_watcher import CodexWatcher
     from hub.watchers.common import loop
     from hub.watchers.focus_watcher import FocusWatcher
@@ -194,7 +195,7 @@ def main():
                 return 1
             watchers = (
                 (AntigravityWatcher(state), 0.9), (CodexWatcher(state), 0.8),
-                (FocusWatcher(state, discover=True), 0.5),
+                (ClaudeWatcher(state), 3.0), (FocusWatcher(state, discover=True), 0.5),
             )
             threads = [loop(watcher, stop, interval) for watcher, interval in watchers]
         stage = StageWidget(state, DemoFocus(state) if args.demo else live_hub.server.focus,

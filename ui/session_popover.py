@@ -30,11 +30,13 @@ def elapsed(stamp):
 
 
 class RowButton(QPushButton):
+    resume_clicked = Signal(str)
+
     def __init__(self, row, parent=None):
         super().__init__(parent)
         self.setObjectName("sessionRow")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.setMinimumHeight(54)
+        self.setMinimumHeight(56)
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         status, color = STATUS[row["status"]]
         title = row["title"] or PureWindowsPath(row["cwd"]).name or "이름 없는 작업"
@@ -57,17 +59,32 @@ class RowButton(QPushButton):
         main = QLabel()
         main.setFont(font(13, True))
         main.setTextFormat(Qt.TextFormat.PlainText)
-        main.setText(main.fontMetrics().elidedText(title, Qt.TextElideMode.ElideRight, 184))
+        max_w = 160 if (row.get("harness") == "claude" and not row.get("worker_id")) else 184
+        main.setText(main.fontMetrics().elidedText(title, Qt.TextElideMode.ElideRight, max_w))
         sub = QLabel()
         sub.setObjectName("muted")
         sub.setTextFormat(Qt.TextFormat.PlainText)
-        sub.setText(sub.fontMetrics().elidedText(detail, Qt.TextElideMode.ElideRight, 184))
+        sub.setText(sub.fontMetrics().elidedText(detail, Qt.TextElideMode.ElideRight, max_w))
         body.addWidget(main)
         body.addWidget(sub)
         layout.addLayout(body, 1)
+        right = QVBoxLayout()
+        right.setSpacing(4)
+        right.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignRight)
         self.timestamp = QLabel(elapsed(row["updated_at"]))
         self.timestamp.setObjectName("muted")
-        layout.addWidget(self.timestamp, 0, Qt.AlignmentFlag.AlignTop)
+        right.addWidget(self.timestamp, 0, Qt.AlignmentFlag.AlignRight)
+        if row.get("harness") == "claude" and not row.get("worker_id") and row.get("session_id"):
+            term = QPushButton(">_")
+            term.setObjectName("resumeBtn")
+            term.setFixedSize(30, 20)
+            term.setFont(font(10, True))
+            term.setCursor(Qt.CursorShape.PointingHandCursor)
+            term.setToolTip("터미널에서 이 세션 바로 이어하기 (claude --resume)")
+            sid = row["session_id"]
+            term.clicked.connect(lambda checked=False, target=sid: self.resume_clicked.emit(target))
+            right.addWidget(term, 0, Qt.AlignmentFlag.AlignRight)
+        layout.addLayout(right)
         indicator.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         for child in (main, sub, self.timestamp):
             child.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
@@ -76,6 +93,7 @@ class RowButton(QPushButton):
 class SessionPopover(QWidget):
     selected = Signal(str)
     worker_selected = Signal(str, str)
+    resume_requested = Signal(str)
     acknowledged = Signal(str)
 
     def __init__(self, parent):
@@ -90,6 +108,8 @@ class SessionPopover(QWidget):
             QPushButton { color: #f5f7ef; border: none; }
             QPushButton#readAll { color: #d6e6c1; background: #354238; padding: 5px 9px; border-radius: 5px; }
             QPushButton#readAll:hover { background: #4a5d4d; }
+            QPushButton#resumeBtn { color: #d6e6c1; background: #36473b; border: 1px solid #4c6352; border-radius: 4px; padding: 0; }
+            QPushButton#resumeBtn:hover { background: #4c6352; border-color: #b9da83; color: #ffffff; }
             QPushButton#sessionRow { background: transparent; border-radius: 6px; text-align: left; }
             QPushButton#sessionRow:hover, QPushButton#sessionRow:focus { background: #354238; }
             QPushButton#readAll:focus { border: 1px solid #b9da83; }
@@ -152,6 +172,7 @@ class SessionPopover(QWidget):
             key = row["session_id"], row.get("worker_id")
             button = RowButton({**row, "show_harness": not harness})
             button.clicked.connect(lambda checked=False, target=key: self.choose(*target))
+            button.resume_clicked.connect(self.resume_requested.emit)
             body.addWidget(button)
             self.row_buttons[key] = button
         if not rows:
@@ -161,7 +182,7 @@ class SessionPopover(QWidget):
             body.addWidget(empty)
         body.addStretch()
         self.scroll.setWidget(contents)
-        self.scroll.setFixedHeight(min(272, max(43, len(rows) * 54 + 2)))
+        self.scroll.setFixedHeight(min(282, max(43, len(rows) * 56 + 2)))
         self.adjustSize()
 
     def choose(self, session_id, worker_id):

@@ -154,6 +154,7 @@ class StageWidget(QWidget):
         self.popover = SessionPopover(self)
         self.popover.selected.connect(self.focus_session)
         self.popover.worker_selected.connect(self.focus_session)
+        self.popover.resume_requested.connect(self.resume_claude_session)
         self.popover.acknowledged.connect(self.acknowledge)
         self.anchor_harness = ""
         self.origin = None
@@ -552,6 +553,18 @@ class StageWidget(QWidget):
         succeeded = result and (result["focused"] or result["queued"])
         if succeeded:
             self.popover.hide()
+            if result.get("shared_window"):
+                row = self.state.get_session(session_id)
+                agent = (
+                    next((a for a in self.sim.agents.values() if a.actor["session_id"] == session_id), None)
+                    or next((a for a in self.sim.agents.values()
+                             if a.actor["harness"] == (row["harness"] if row else "")), None)
+                )
+                if agent and row:
+                    label = (row.get("title") or "").strip() or (row.get("cwd") or "").replace("\\", "/").rstrip("/").split("/")[-1]
+                    if label:
+                        suffix = "창을 열었습니다." if row["harness"] == "claude" else "창을 열었어."
+                        agent.say(f"{label[:18]} {suffix}", self.now)
         else:
             agent = next((a for a in self.sim.agents.values()
                           if (a.actor["session_id"], a.actor["worker_id"]) == (session_id, worker_id)), None)
@@ -561,6 +574,15 @@ class StageWidget(QWidget):
                 agent.say(line, self.now)
             if self.popover.isVisible():
                 self.popover.show_focus_failure()
+        self.refresh()
+
+    def resume_claude_session(self, session_id):
+        resume_fn = getattr(self.focus, "resume_session", None)
+        result = resume_fn(session_id) if callable(resume_fn) else {"focused": False}
+        if result and result.get("focused"):
+            self.popover.hide()
+        elif self.popover.isVisible():
+            self.popover.show_focus_failure()
         self.refresh()
 
     def acknowledge(self, harness):
