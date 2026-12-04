@@ -4,9 +4,9 @@
 
 작업이 돌면 치비들이 오피스 책상에서 코딩하고, 서류를 들고 좌우로 뛰어다니며 배달하고, 러버덕 디버깅·소화기 출동·종이비행기 PR 투척 같은 **캐릭터당 123종 미니 에피소드**를 끊임없이 이어갑니다. 작업이 끝나면 머리 위에 **`!`**가 뜨고, **클릭 한 번으로 원래 작업 창으로 바로 복귀**할 수 있습니다.
 
-![15초 실제 동작 미리보기](docs/media/demo-preview.gif)
+![15초 실제 동작 미리보기](docs/media/demo-15s.webp)
 
-> 🎬 **고화질 15초 실제 움직이는 데모 동영상**: [`docs/media/demo-15s.mp4`](docs/media/demo-15s.mp4)
+> 🎬 **15초 실제 움직이는 데모**: [`demo-15s.webp` (7.5MB · 20fps 무빙 WebP)](docs/media/demo-15s.webp) · [`demo-15s.mp4` (1.5MB · H.264 MP4)](docs/media/demo-15s.mp4) · [`demo-preview.gif` (경량 GIF)](docs/media/demo-preview.gif)
 
 ---
 

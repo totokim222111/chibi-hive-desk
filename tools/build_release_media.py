@@ -434,7 +434,15 @@ def build_demo_video_15s() -> None:
         check=True, capture_output=True,
     )
     palette.unlink(missing_ok=True)
-    print(f"VIDEO_OK mp4={mp4_path.stat().st_size // 1024}KB gif={gif_path.stat().st_size // 1024}KB")
+    webp_path = MEDIA / "demo-15s.webp"
+    subprocess.run(
+        [ffmpeg, "-y", "-i", str(mp4_path),
+         "-vf", "fps=20,scale=920:-1:flags=lanczos",
+         "-c:v", "libwebp", "-lossless", "0", "-compression_level", "4", "-q:v", "82",
+         "-loop", "0", "-preset", "default", "-an", str(webp_path)],
+        check=True, capture_output=True,
+    )
+    print(f"VIDEO_OK mp4={mp4_path.stat().st_size // 1024}KB webp={webp_path.stat().st_size // 1024}KB gif={gif_path.stat().st_size // 1024}KB")
 
 
 def main() -> int:
