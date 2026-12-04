@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>치비 하이브</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/preload.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <div>
+        <h1>팀 작업 현황</h1>
+        <p id="summary" aria-live="polite">팀원 정보를 불러오는 중이에요.</p>
+      </div>
+      <button class="wing-toggle" type="button" aria-pressed="true">꿀벌 날개</button>
+    </header>
+    <nav role="tablist" aria-label="팀 작업 보기">
+      <button id="stage-tab" type="button" role="tab" aria-selected="true" aria-controls="stage">스테이지</button>
+      <button id="board-tab" type="button" role="tab" aria-selected="false" aria-controls="board" tabindex="-1">보드</button>
+      <button id="members-tab" type="button" role="tab" aria-selected="false" aria-controls="members" tabindex="-1">멤버</button>
+    </nav>
+    <section id="stage" role="tabpanel" aria-labelledby="stage-tab" tabindex="0">
+      <div id="field">
+        <svg id="routes" aria-hidden="true"></svg>
+        <div id="actors"></div>
+      </div>
+      <p id="narration" hidden></p>
+    </section>
+    <section id="board" role="tabpanel" aria-labelledby="board-tab" tabindex="0" hidden>
+      <ol id="posts"></ol>
+    </section>
+    <section id="members" role="tabpanel" aria-labelledby="members-tab" tabindex="0" hidden>
+      <ul id="roster"></ul>
+    </section>
+    <p id="notice" role="status" hidden></p>
+  </main>
+</body>
+</html>

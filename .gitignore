@@ -1,0 +1,25 @@
+# Python / Test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.qa-browser/
+.qa-pytest/
+
+# Local runtime state & personal preferences (contains port, token, screen position)
+ui_prefs.json
+ui_prefs.tmp
+hub_runtime.json
+.hub_runtime.tmp
+
+# Local ComfyUI job receipts & intermediate/raw generation artifacts
+assets/h3_jobs.json
+assets/characters/*/anim/*_raw.mp4
+assets/characters/*/anim/*_strip.png
+assets/characters/*/action_sheet_raw.png
+assets/characters/carry_sheet_raw.png
+assets/characters/*/keyframes_white/
+assets/props/bee_wings_sheet.png
+assets/props/office_props_sheet.png
+assets/qa_*.png
+qa_*.png
+debug_*.log

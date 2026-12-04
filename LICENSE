@@ -1,0 +1,64 @@
+========================================================================
+LICENSE SCOPE NOTICE (적용 범위 안내)
+========================================================================
+
+[한국어]
+이 저장소의 모든 소스 코드, 스크립트, UI, 플러그인, 문서 및 비캐릭터 소품
+(오피스 가구·꿀벌 날개 등)은 아래의 The Unlicense(퍼블릭 도메인)로 배포됩니다.
+
+단, 아래 캐릭터 자산은 The Unlicense 적용 대상에서 제외됩니다:
+- `assets/characters/` 하위의 캐릭터(젬짱·클로드짱·지피짱) 이미지·스프라이트·애니메이션
+- `docs/media/`의 스크린샷 및 데모 영상에 포함된 캐릭터 그래픽
+
+위 캐릭터 디자인과 원 저작물은 아래 원본 저장소의 권리 및 이용 조건을 따릅니다:
+https://github.com/totokim222111/ai-character-sheets
+
+또한 문서·코드에 언급된 제품명·브랜드·로고·상표(Antigravity, Claude,
+Codex/ChatGPT 등)는 각 권리자에게 귀속되며, 본 프로젝트는 비공식 팬/유틸리티
+프로젝트로서 해당 기업·제품과 제휴나 후원이 없습니다.
+
+[English]
+All source code, scripts, UI, plugins, documentation, and non-character props
+(such as office furniture and bee wing accents) in this repository are released
+into the public domain under The Unlicense below.
+
+EXCEPTION — Character Assets Excluded:
+- Character images, sprites, and animations under `assets/characters/`
+  (Gem-jjang, Claude-jjang, GP-jjang)
+- Character graphics appearing inside screenshots and demo videos under `docs/media/`
+
+These character assets are excluded from The Unlicense and remain subject to
+the terms and notices of their upstream source repository:
+https://github.com/totokim222111/ai-character-sheets
+
+All third-party product names, logos, and trademarks mentioned herein belong
+to their respective owners. This is an unofficial community utility with no
+affiliation, endorsement, or sponsorship.
+
+========================================================================
+THE UNLICENSE (Applies to everything EXCEPT character assets above)
+========================================================================
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at the detriment of our heirs and successors. We intend
+this dedication to be an overt act of relinquishment in perpetuity of
+all present and future rights to this software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org/>

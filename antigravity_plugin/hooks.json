@@ -1,0 +1,16 @@
+{
+  "chibi-hive-desk": {
+    "SessionStart": [
+      {"type": "command", "command": "__PYTHON__ -B __ROOT__\\hooks\\report_event.py --harness antigravity --event SessionStart", "timeout": 3}
+    ],
+    "PreInvocation": [
+      {"type": "command", "command": "__PYTHON__ -B __ROOT__\\hooks\\report_event.py --harness antigravity --event PreInvocation", "timeout": 3}
+    ],
+    "PostToolUse": [
+      {"matcher": "*", "hooks": [{"type": "command", "command": "__PYTHON__ -B __ROOT__\\hooks\\report_event.py --harness antigravity --event PostToolUse", "timeout": 3}]}
+    ],
+    "Stop": [
+      {"type": "command", "command": "__PYTHON__ -B __ROOT__\\hooks\\report_event.py --harness antigravity --event Stop", "timeout": 3}
+    ]
+  }
+}

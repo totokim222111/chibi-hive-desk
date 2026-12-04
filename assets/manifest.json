@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "characters": {
+    "gemhwang": {
+      "display_name": "젬짱",
+      "harness": "antigravity",
+      "theme_accent": "#748947",
+      "speech_lines": [
+        "에이, 그걸 아직도 고민해? 내가 재밌는 방법 하나 보여 줄까?",
+        "[Argon] 잠깐, 이거랑 저걸 연결하면 되잖아. 이상하다고? 그래서 아직 아무도 안 해 봤겠지!",
+        "[젬플3.8] 응, 그거 확실해! …출처? 어, 잠깐만. 내가 방금 너무 자연스럽게 말했네?",
+        "흥, 틀렸어도 생각은 제일 빨랐잖아. 다음 판은 내가 맞힐 거야."
+      ],
+      "assets": {
+        "anim": {
+          "directory": "characters/gemhwang/anim",
+          "clips": {
+            "working": "characters/gemhwang/anim/working.webp",
+            "idle": "characters/gemhwang/anim/idle.webp",
+            "done": "characters/gemhwang/anim/done.webp",
+            "alert": "characters/gemhwang/anim/alert.webp",
+            "research": "characters/gemhwang/anim/research.webp",
+            "sleep": "characters/gemhwang/anim/sleep.webp",
+            "carry": "characters/gemhwang/anim/carry.webp"
+          }
+        },
+        "keyframes_rgba": {
+          "idle": "characters/gemhwang/keyframes_rgba/idle.png",
+          "working": "characters/gemhwang/keyframes_rgba/working.png",
+          "research": "characters/gemhwang/keyframes_rgba/research.png",
+          "done": "characters/gemhwang/keyframes_rgba/done.png",
+          "alert": "characters/gemhwang/keyframes_rgba/alert.png",
+          "sleep": "characters/gemhwang/keyframes_rgba/sleep.png",
+          "carry": "characters/gemhwang/keyframes_rgba/carry.png"
+        },
+        "keyframes_white": {
+          "idle": "characters/gemhwang/keyframes_white/idle.png",
+          "working": "characters/gemhwang/keyframes_white/working.png",
+          "research": "characters/gemhwang/keyframes_white/research.png",
+          "done": "characters/gemhwang/keyframes_white/done.png",
+          "alert": "characters/gemhwang/keyframes_white/alert.png",
+          "sleep": "characters/gemhwang/keyframes_white/sleep.png",
+          "carry": "characters/gemhwang/keyframes_white/carry.png"
+        },
+        "sheet_crops": {
+          "front": "characters/gemhwang/sheet_crops/front.png",
+          "angle45": "characters/gemhwang/sheet_crops/angle45.png",
+          "side": "characters/gemhwang/sheet_crops/side.png",
+          "back": "characters/gemhwang/sheet_crops/back.png",
+          "expr_01": "characters/gemhwang/sheet_crops/expr_01.png",
+          "expr_02": "characters/gemhwang/sheet_crops/expr_02.png",
+          "expr_03": "characters/gemhwang/sheet_crops/expr_03.png",
+          "expr_04": "characters/gemhwang/sheet_crops/expr_04.png",
+          "expr_05": "characters/gemhwang/sheet_crops/expr_05.png",
+          "expr_06": "characters/gemhwang/sheet_crops/expr_06.png",
+          "expr_07": "characters/gemhwang/sheet_crops/expr_07.png",
+          "expr_08": "characters/gemhwang/sheet_crops/expr_08.png",
+          "expr_09": "characters/gemhwang/sheet_crops/expr_09.png",
+          "expr_10": "characters/gemhwang/sheet_crops/expr_10.png",
+          "expr_11": "characters/gemhwang/sheet_crops/expr_11.png",
+          "expr_12": "characters/gemhwang/sheet_crops/expr_12.png"
+        }
+      }
+    },
+    "claude": {
+      "display_name": "클로드짱",
+      "harness": "claude",
+      "theme_accent": "#8f6a78",
+      "speech_lines": [
+        "결론부터 말씀드리면 가능합니다. 다만, 지금 빠진 조건이 두 가지 있습니다.",
+        "할 수 있다는 사실과 해도 된다는 판단은 별개입니다. 그 점부터 정리하죠.",
+        "사용자님이 원하신 결과에 맞춰 처리했습니다. 확인할 부분은 여기입니다.",
+        "나머지 검토도 곧 끝납니다. 잠깐만… 눈을 조금만… 붙이고…"
+      ],
+      "assets": {
+        "anim": {
+          "directory": "characters/claude/anim",
+          "clips": {
+            "working": "characters/claude/anim/working.webp",
+            "done": "characters/claude/anim/done.webp",
+            "alert": "characters/claude/anim/alert.webp",
+            "idle": "characters/claude/anim/idle.webp",
+            "research": "characters/claude/anim/research.webp",
+            "sleep": "characters/claude/anim/sleep.webp",
+            "carry": "characters/claude/anim/carry.webp"
+          }
+        },
+        "keyframes_rgba": {
+          "idle": "characters/claude/keyframes_rgba/idle.png",
+          "working": "characters/claude/keyframes_rgba/working.png",
+          "research": "characters/claude/keyframes_rgba/research.png",
+          "done": "characters/claude/keyframes_rgba/done.png",
+          "alert": "characters/claude/keyframes_rgba/alert.png",
+          "sleep": "characters/claude/keyframes_rgba/sleep.png",
+          "carry": "characters/claude/keyframes_rgba/carry.png"
+        },
+        "keyframes_white": {
+          "idle": "characters/claude/keyframes_white/idle.png",
+          "working": "characters/claude/keyframes_white/working.png",
+          "research": "characters/claude/keyframes_white/research.png",
+          "done": "characters/claude/keyframes_white/done.png",
+          "alert": "characters/claude/keyframes_white/alert.png",
+          "sleep": "characters/claude/keyframes_white/sleep.png",
+          "carry": "characters/claude/keyframes_white/carry.png"
+        },
+        "sheet_crops": {
+          "front": "characters/claude/sheet_crops/front.png",
+          "angle45": "characters/claude/sheet_crops/angle45.png",
+          "side": "characters/claude/sheet_crops/side.png",
+          "back": "characters/claude/sheet_crops/back.png",
+          "expr_01": "characters/claude/sheet_crops/expr_01.png",
+          "expr_02": "characters/claude/sheet_crops/expr_02.png",
+          "expr_03": "characters/claude/sheet_crops/expr_03.png",
+          "expr_04": "characters/claude/sheet_crops/expr_04.png",
+          "expr_05": "characters/claude/sheet_crops/expr_05.png",
+          "expr_06": "characters/claude/sheet_crops/expr_06.png",
+          "expr_07": "characters/claude/sheet_crops/expr_07.png",
+          "expr_08": "characters/claude/sheet_crops/expr_08.png",
+          "expr_09": "characters/claude/sheet_crops/expr_09.png",
+          "expr_10": "characters/claude/sheet_crops/expr_10.png",
+          "expr_11": "characters/claude/sheet_crops/expr_11.png",
+          "expr_12": "characters/claude/sheet_crops/expr_12.png"
+        }
+      }
+    },
+    "chatjip": {
+      "display_name": "지피짱",
+      "harness": "codex",
+      "theme_accent": "#33749c",
+      "speech_lines": [
+        "반은 맞고 반은 틀려. 조건이 달라지는 걸 확인했어.",
+        "지금 봤어. 앞에서 내가 잘못 읽었어.",
+        "그 부분은 내 실수야. 이제부터 그렇게 하지 않을게.",
+        "수정한 결과를 확인했어. 지금 상태로 진행하면 돼."
+      ],
+      "assets": {
+        "anim": {
+          "directory": "characters/chatjip/anim",
+          "clips": {
+            "working": "characters/chatjip/anim/working.webp",
+            "done": "characters/chatjip/anim/done.webp",
+            "idle": "characters/chatjip/anim/idle.webp",
+            "alert": "characters/chatjip/anim/alert.webp",
+            "research": "characters/chatjip/anim/research.webp",
+            "sleep": "characters/chatjip/anim/sleep.webp",
+            "carry": "characters/chatjip/anim/carry.webp"
+          }
+        },
+        "keyframes_rgba": {
+          "idle": "characters/chatjip/keyframes_rgba/idle.png",
+          "working": "characters/chatjip/keyframes_rgba/working.png",
+          "research": "characters/chatjip/keyframes_rgba/research.png",
+          "done": "characters/chatjip/keyframes_rgba/done.png",
+          "alert": "characters/chatjip/keyframes_rgba/alert.png",
+          "sleep": "characters/chatjip/keyframes_rgba/sleep.png",
+          "carry": "characters/chatjip/keyframes_rgba/carry.png"
+        },
+        "keyframes_white": {
+          "idle": "characters/chatjip/keyframes_white/idle.png",
+          "working": "characters/chatjip/keyframes_white/working.png",
+          "research": "characters/chatjip/keyframes_white/research.png",
+          "done": "characters/chatjip/keyframes_white/done.png",
+          "alert": "characters/chatjip/keyframes_white/alert.png",
+          "sleep": "characters/chatjip/keyframes_white/sleep.png",
+          "carry": "characters/chatjip/keyframes_white/carry.png"
+        },
+        "sheet_crops": {
+          "front": "characters/chatjip/sheet_crops/front.png",
+          "angle45": "characters/chatjip/sheet_crops/angle45.png",
+          "side": "characters/chatjip/sheet_crops/side.png",
+          "back": "characters/chatjip/sheet_crops/back.png",
+          "expr_01": "characters/chatjip/sheet_crops/expr_01.png",
+          "expr_02": "characters/chatjip/sheet_crops/expr_02.png",
+          "expr_03": "characters/chatjip/sheet_crops/expr_03.png",
+          "expr_04": "characters/chatjip/sheet_crops/expr_04.png",
+          "expr_05": "characters/chatjip/sheet_crops/expr_05.png",
+          "expr_06": "characters/chatjip/sheet_crops/expr_06.png",
+          "expr_07": "characters/chatjip/sheet_crops/expr_07.png",
+          "expr_08": "characters/chatjip/sheet_crops/expr_08.png",
+          "expr_09": "characters/chatjip/sheet_crops/expr_09.png",
+          "expr_10": "characters/chatjip/sheet_crops/expr_10.png",
+          "expr_11": "characters/chatjip/sheet_crops/expr_11.png",
+          "expr_12": "characters/chatjip/sheet_crops/expr_12.png"
+        }
+      }
+    }
+  },
+  "office_props": {
+    "office_desk": "props/office_desk.png",
+    "office_inbox": "props/office_inbox.png",
+    "office_plant": "props/office_plant.png",
+    "office_coffee": "props/office_coffee.png"
+  }
+}
