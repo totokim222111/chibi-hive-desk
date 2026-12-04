@@ -47,7 +47,29 @@
 
 ---
 
-## 빠른 시작 (Windows 10 / 11)
+## 빠른 시작 (Windows 10 / 11 전용)
+
+> **지원 OS 안내**: 현재 **Windows 10 / 11** 기준으로 제작·검증되었습니다.  
+> macOS·Linux에서는 창 전환(Win32 API), 전역 단축키(`RegisterHotKey`), `.vbs`/`.ps1` 런처 및 Windows 경로 기반 훅 템플릿이 지원되지 않습니다.
+
+### 🤖 AI 에이전트에게 바로 설치 맡기기 (복사해서 붙여넣기)
+
+Antigravity · Claude Code · Codex 중 아무 에이전트에게 아래 문장을 그대로 붙여넣으면 클론·패키지 설치·훅 연동·자동 실행 등록까지 한 번에 처리할 수 있습니다.
+
+```text
+https://github.com/totokim222111/chibi-hive-desk 를 내 PC에 설치해 줘.
+1) 적당한 작업 폴더에 git clone 하고 Python 3.11+ 환경에 requirements.txt 를 설치해 줘.
+2) `python hooks/install_hooks.py --install` 로 내 PC에 설치된 하네스(Antigravity / Claude Code / Codex)와 연동해 줘(기존 훅·설정은 보존).
+3) Windows 로그인 시 `start_desk.vbs`가 자동 실행되도록 시작프로그램 바로가기를 등록하고, 내가 바로 실행할 수 있게 경로를 알려줘.
+```
+
+*(선택)* 훅 대신/함께 초저토큰 MCP(`chibi_start` / `chibi_done`)까지 연결하고 싶다면 아래 문장도 같이 붙여넣어 주세요.
+
+```text
+추가로 chibi-hive-desk 의 `mcp_server/chibi_mood_mcp.py` 를 내 하네스 MCP 서버로 등록하고, 세션 시작 시 `chibi_start`, 완료/확인 필요 시 `chibi_done`을 가볍게 호출할 수 있게 설정해 줘.
+```
+
+### 직접 설치하기
 
 ### 1. 저장소 받기 및 패키지 설치
 Python 3.11 이상이 필요합니다.
